@@ -1,0 +1,8 @@
+<%@ page contentType="text/html;charset=UTF-8" %><%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin | Order Workflow</title><link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css"></head><body>
+<nav><a class="brand" href="${pageContext.request.contextPath}/admin/products">ShopSphere Admin</a><div><a href="${pageContext.request.contextPath}/admin/products">Inventory</a><a href="${pageContext.request.contextPath}/products">Storefront</a></div></nav>
+<main class="container"><h1>Order workflow</h1><p>Advance orders through PLACED → PROCESSING → SHIPPED → DELIVERED. Eligible orders may be cancelled before dispatch.</p><c:if test="${not empty error}"><div class="alert"><c:out value="${error}"/></div></c:if>
+<div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Update</th></tr></thead><tbody>
+<c:forEach var="o" items="${orders}"><tr><td>#${o.id}</td><td><c:out value="${o.customerEmail}"/></td><td>₹<c:out value="${o.totalAmount}"/></td><td><c:out value="${o.paymentMethod}"/> / <c:out value="${o.paymentStatus}"/></td><td><c:out value="${o.status}"/></td><td>
+<form method="post" action="${pageContext.request.contextPath}/admin/orders"><input type="hidden" name="_csrf" value="${csrfToken}"><input type="hidden" name="id" value="${o.id}"><select name="status"><option value="PROCESSING">PROCESSING</option><option value="SHIPPED">SHIPPED</option><option value="DELIVERED">DELIVERED</option><option value="CANCELLED">CANCELLED</option></select><button>Update</button></form>
+</td></tr></c:forEach></tbody></table></div></main></body></html>
